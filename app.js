@@ -24,3 +24,9 @@ document.getElementById("clearButton").addEventListener("click", () => {
   output.textContent = "Complete el formulario.";
   document.getElementById("resultBadges").hidden = true;
 });
+
+
+const ticketTextInput = document.getElementById("ticketText");
+ticketTextInput.addEventListener("input", () => {
+  document.getElementById("characterCount").textContent = `${ticketTextInput.value.length} / 1500`;
+});

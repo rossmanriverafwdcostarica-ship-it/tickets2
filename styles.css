@@ -29,3 +29,4 @@ pre { min-height: 250px; overflow: auto; padding: 16px; border-radius: 10px; bac
 
 .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 .badge { padding: 6px 10px; border-radius: 999px; background: #e7f5f3; color: #075d59; font-size: .8rem; font-weight: 800; }
+.field-help { display: flex; justify-content: space-between; margin-top: 6px; color: var(--muted); font-size: .78rem; }
