@@ -53,7 +53,13 @@
       <div class="section-heading"><div><span class="step">04 · Historial</span><h2 id="history-title">Últimos tickets</h2></div><div class="button-row button-row--compact"><button id="exportHistoryButton" class="button button--primary" type="button">Exportar JSON</button><button id="clearHistoryButton" class="button button--secondary" type="button">Vaciar historial</button></div></div>
       <ul id="historyList" class="history-list"><li>No hay tickets guardados.</li></ul>
     </section>
+      <section class="card card--wide" aria-labelledby="tests-title">
+      <div class="section-heading"><div><span class="step">05 · Verificación</span><h2 id="tests-title">Pruebas automáticas</h2></div><button id="runTestsButton" class="button button--primary" type="button">Ejecutar pruebas</button></div>
+      <p id="testSummary">Pruebas pendientes.</p>
+      <ul id="testResults" class="history-list"></ul>
+    </section>
   </main>
   <script type="module" src="app.js"></script>
+  <script type="module" src="tests.js"></script>
 </body>
 </html>

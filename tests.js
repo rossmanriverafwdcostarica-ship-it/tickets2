@@ -76,3 +76,19 @@ if (typeof document === "undefined") {
   results.forEach((item) => console.log(`${item.passed ? "✓" : "✗"} ${item.name}`));
   if (results.some((item) => !item.passed)) process.exitCode = 1;
 }
+
+
+function renderBrowserTests() {
+  const results = runAutomatedTests();
+  const passed = results.filter((item) => item.passed).length;
+  document.getElementById("testSummary").textContent = `${passed} de ${results.length} pruebas aprobadas.`;
+  document.getElementById("testResults").replaceChildren(...results.map((item) => {
+    const row = document.createElement("li");
+    row.textContent = `${item.passed ? "APROBADA" : "FALLIDA"} · ${item.name}`;
+    return row;
+  }));
+}
+
+if (typeof document !== "undefined") {
+  document.getElementById("runTestsButton").addEventListener("click", renderBrowserTests);
+}
