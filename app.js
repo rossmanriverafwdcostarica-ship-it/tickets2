@@ -12,3 +12,10 @@ form.addEventListener("submit", (event) => {
   output.textContent = JSON.stringify(result, null, 2);
   output.dataset.prompt = buildPrompt(ticketId, ticketText);
 });
+
+
+document.getElementById("clearButton").addEventListener("click", () => {
+  form.reset();
+  document.getElementById("ticketId").value = "TCK-001";
+  output.textContent = "Complete el formulario.";
+});

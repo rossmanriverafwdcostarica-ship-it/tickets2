@@ -3,20 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Clasificador de tickets</title>
+  <meta name="description" content="Mini-demo que clasifica tickets de soporte en un JSON reutilizable.">
+  <title>Soporte Ágil | Clasificador de tickets</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main>
-    <h1>Clasificador de tickets</h1>
-    <form id="ticketForm">
-      <label for="ticketId">Identificador</label>
-      <input id="ticketId" value="TCK-001" required>
-      <label for="ticketText">Descripción</label>
-      <textarea id="ticketText" required></textarea>
-      <button type="submit">Clasificar</button>
-    </form>
-    <pre id="jsonOutput">Complete el formulario.</pre>
+  <header class="hero">
+    <div class="container">
+      <span class="eyebrow">Git · IA aplicada</span>
+      <h1>Clasificador de tickets de soporte</h1>
+      <p>Transforma texto libre en una salida estructurada para apoyar el triage.</p>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section class="card" aria-labelledby="input-title">
+      <span class="step">01 · Entrada</span>
+      <h2 id="input-title">Ticket recibido</h2>
+      <form id="ticketForm">
+        <label for="ticketId">Identificador</label>
+        <input id="ticketId" value="TCK-001" maxlength="30" required>
+        <label for="ticketText">Descripción</label>
+        <textarea id="ticketText" maxlength="1500" required></textarea>
+        <div class="button-row">
+          <button class="button button--primary" type="submit">Clasificar ticket</button>
+          <button id="clearButton" class="button button--secondary" type="button">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="result-title">
+      <span class="step">02 · Resultado</span>
+      <h2 id="result-title">Clasificación generada</h2>
+      <pre id="jsonOutput">Complete el formulario.</pre>
+    </section>
   </main>
   <script type="module" src="app.js"></script>
 </body>
