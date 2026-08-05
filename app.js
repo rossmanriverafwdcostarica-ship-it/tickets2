@@ -1,5 +1,6 @@
 import { classifyTicket } from "./src/classifier.js";
 import { buildPrompt } from "./src/prompt.js";
+import { clearHistory, getHistory, saveHistory } from "./src/storage.js";
 
 const form = document.getElementById("ticketForm");
 const output = document.getElementById("jsonOutput");
@@ -19,6 +20,7 @@ form.addEventListener("submit", (event) => {
   document.getElementById("promptOutput").textContent = prompt;
   document.getElementById("copyJsonButton").disabled = false;
   document.getElementById("copyPromptButton").disabled = false;
+  renderHistory(saveHistory(result));
 });
 
 
@@ -49,3 +51,23 @@ async function copyText(value) {
 
 document.getElementById("copyJsonButton").addEventListener("click", () => copyText(output.textContent));
 document.getElementById("copyPromptButton").addEventListener("click", () => copyText(document.getElementById("promptOutput").textContent));
+
+
+function renderHistory(history = getHistory()) {
+  const list = document.getElementById("historyList");
+  if (history.length === 0) {
+    list.innerHTML = "<li>No hay tickets guardados.</li>";
+    return;
+  }
+  list.replaceChildren(...history.map((item) => {
+    const row = document.createElement("li");
+    row.textContent = `${item.ticket_id} · ${item.categoria} · ${item.prioridad}`;
+    return row;
+  }));
+}
+
+document.getElementById("clearHistoryButton").addEventListener("click", () => {
+  clearHistory();
+  renderHistory([]);
+});
+renderHistory();
