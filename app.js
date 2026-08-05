@@ -30,3 +30,10 @@ const ticketTextInput = document.getElementById("ticketText");
 ticketTextInput.addEventListener("input", () => {
   document.getElementById("characterCount").textContent = `${ticketTextInput.value.length} / 1500`;
 });
+
+
+document.getElementById("sampleButton").addEventListener("click", () => {
+  document.getElementById("ticketId").value = "TCK-101";
+  ticketTextInput.value = "Desde las 8:10 nadie puede entrar al portal de producción. Somos 43 agentes, aparece error 503 y no tenemos alternativa.";
+  ticketTextInput.dispatchEvent(new Event("input"));
+});
