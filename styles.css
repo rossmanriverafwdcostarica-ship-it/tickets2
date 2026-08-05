@@ -26,3 +26,6 @@ textarea { min-height: 190px; resize: vertical; }
 .button--secondary { background: #eaf1f5; color: var(--navy); }
 pre { min-height: 250px; overflow: auto; padding: 16px; border-radius: 10px; background: #102a3c; color: #e8f6f5; white-space: pre-wrap; }
 @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.badge { padding: 6px 10px; border-radius: 999px; background: #e7f5f3; color: #075d59; font-size: .8rem; font-weight: 800; }
