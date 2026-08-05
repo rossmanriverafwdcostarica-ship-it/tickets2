@@ -1,7 +1,14 @@
+import { classifyTicket } from "./src/classifier.js";
+import { buildPrompt } from "./src/prompt.js";
+
 const form = document.getElementById("ticketForm");
 const output = document.getElementById("jsonOutput");
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  output.textContent = "Clasificador en construcción";
+  const ticketId = document.getElementById("ticketId").value;
+  const ticketText = document.getElementById("ticketText").value;
+  const result = classifyTicket(ticketId, ticketText);
+  output.textContent = JSON.stringify(result, null, 2);
+  output.dataset.prompt = buildPrompt(ticketId, ticketText);
 });
