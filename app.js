@@ -29,6 +29,11 @@ document.getElementById("clearButton").addEventListener("click", () => {
   document.getElementById("ticketId").value = "TCK-001";
   output.textContent = "Complete el formulario.";
   document.getElementById("resultBadges").hidden = true;
+  document.getElementById("characterCount").textContent = "0 / 1500";
+  document.getElementById("promptOutput").textContent = "Clasifique un ticket para visualizar el prompt.";
+  document.getElementById("copyJsonButton").disabled = true;
+  document.getElementById("copyPromptButton").disabled = true;
+  document.getElementById("ticketText").focus();
 });
 
 
