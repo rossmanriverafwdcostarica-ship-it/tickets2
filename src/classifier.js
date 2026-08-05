@@ -23,56 +23,61 @@ export function detectPriority(text) {
   const totalBlock = includesAny(text, ["no puedo", "no puede", "impide", "bloqueado", "no funciona"]);
   const dataRisk = includesAny(text, ["perdida de datos", "datos corruptos", "corrupcion de datos"]);
   const securityRisk = includesAny(text, ["ataque activo", "cuenta comprometida", "acceso no autorizado"]);
-
-  if ((production && multiplePeople && totalBlock) || dataRisk || securityRisk) {
-    return {
-      priority: "critica",
-      reason: "La evidencia describe impacto crítico por alcance, ambiente o riesgo explícito."
-    };
-  }
-
   const noWorkaround = includesAny(text, ["sin alternativa", "no hay alternativa", "no tenemos alternativa", "sin workaround"]);
   const deadline = includesAny(text, ["cierra manana", "cierre manana", "menos de 24 horas", "vence hoy"]);
   const billing = includesAny(text, CATEGORY_TERMS.facturacion);
-
-  if ((totalBlock && noWorkaround) || (billing && deadline)) {
-    return {
-      priority: "alta",
-      reason: "La evidencia describe un bloqueo sin alternativa o impacto financiero con plazo próximo."
-    };
-  }
-
   const workaround = includesAny(text, ["puedo seguir", "alternativa temporal", "mediante", "descarga csv", "workaround"]);
   const question = includesAny(text, ["como puedo", "consulta", "no hay ningun error", "sin errores"]);
 
+  if ((production && multiplePeople && totalBlock) || dataRisk || securityRisk) {
+    return { priority: "critica", reason: "La evidencia describe impacto crítico por alcance, ambiente o riesgo explícito." };
+  }
+  if ((totalBlock && noWorkaround) || (billing && deadline)) {
+    return { priority: "alta", reason: "La evidencia describe un bloqueo sin alternativa o impacto financiero con plazo próximo." };
+  }
   if (workaround || includesAny(text, ["lento", "lentitud", "tarda", "parcial"])) {
-    return {
-      priority: "media",
-      reason: "Existe afectación parcial o una alternativa temporal."
-    };
+    return { priority: "media", reason: "Existe afectación parcial o una alternativa temporal." };
   }
-
   if (question) {
-    return {
-      priority: "baja",
-      reason: "Es una consulta o solicitud sin interrupción confirmada."
-    };
+    return { priority: "baja", reason: "Es una consulta o solicitud sin interrupción confirmada." };
   }
+  return { priority: "media", reason: "Existe una afectación, pero faltan datos para confirmar un impacto mayor." };
+}
 
-  return {
-    priority: "media",
-    reason: "Existe una afectación, pero faltan datos para confirmar un impacto mayor."
-  };
+function detectMissingData(text, category, priority) {
+  const missing = [];
+  const people = extractPeople(text);
+  const production = text.includes("produccion");
+  const multiplePeople = people !== null || includesAny(text, ["nadie", "todos los usuarios", "varios usuarios", "varias personas"]);
+  const totalBlock = includesAny(text, ["no puedo", "no puede", "impide", "bloqueado", "no funciona"]);
+  const workaround = includesAny(text, ["puedo seguir", "alternativa temporal", "mediante", "descarga csv", "workaround"]);
+  const noWorkaround = includesAny(text, ["sin alternativa", "no hay alternativa", "no tenemos alternativa", "sin workaround"]);
+
+  if (!["critica", "baja"].includes(priority)) {
+    if (!production) missing.push("ambiente afectado");
+    if (!multiplePeople) missing.push("cantidad de usuarios afectados");
+  }
+  if (["acceso", "tecnico"].includes(category) && text.includes("error") && !/\b(4\d\d|5\d\d)\b/.test(text)) {
+    missing.push("mensaje de error exacto");
+  }
+  if (totalBlock && !workaround && !noWorkaround) {
+    missing.push("existencia de una alternativa");
+  }
+  return missing;
 }
 
 export function classifyTicket(ticketId, ticketText) {
   const text = normalizeText(ticketText);
+  const category = detectCategory(text);
   const priority = detectPriority(text);
+  const missing = detectMissingData(text, category, priority.priority);
+
   return {
     ticket_id: ticketId.trim(),
-    categoria: detectCategory(text),
+    categoria: category,
     prioridad: priority.priority,
     resumen: limitWords(ticketText, 30),
-    motivo_clasificacion: priority.reason
+    motivo_clasificacion: priority.reason,
+    datos_faltantes: missing
   };
 }
