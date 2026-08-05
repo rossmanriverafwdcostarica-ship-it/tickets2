@@ -1,11 +1,5 @@
+import { ACTIONS_BY_CATEGORY, CATEGORY_TERMS } from "./constants.js";
 import { extractPeople, includesAny, limitWords, normalizeText } from "./utils.js";
-
-const CATEGORY_TERMS = {
-  acceso: ["iniciar sesion", "login", "contrasena", "permiso", "acceso", "autenticacion"],
-  facturacion: ["factura", "cobro", "pago", "reembolso", "suscripcion"],
-  solicitud: ["como puedo", "solicito", "cambiar el idioma", "dar de alta"],
-  tecnico: ["error", "lento", "lentitud", "no funciona", "caido", "503", "pantalla"]
-};
 
 export function detectCategory(text) {
   if (includesAny(text, CATEGORY_TERMS.facturacion)) return "facturacion";
@@ -72,14 +66,6 @@ export function classifyTicket(ticketId, ticketText) {
   const priority = detectPriority(text);
   const missing = detectMissingData(text, category, priority.priority);
 
-  const actions = {
-    acceso: "Solicitar el mensaje exacto y validar ambiente, alcance y alternativa.",
-    facturacion: "Solicitar el identificador de la factura y validar el movimiento con Finanzas.",
-    tecnico: "Confirmar ambiente, alcance y hora de inicio; luego recopilar evidencia técnica.",
-    solicitud: "Compartir el procedimiento aprobado o dirigir la solicitud al equipo responsable.",
-    otro: "Solicitar una descripción del problema, impacto, ambiente y resultado esperado."
-  };
-
   const dataRisk = includesAny(text, ["perdida de datos", "datos corruptos", "corrupcion de datos"]);
   const securityRisk = includesAny(text, ["ataque activo", "cuenta comprometida", "acceso no autorizado"]);
   const requiresReview = priority.priority === "critica"
@@ -94,7 +80,7 @@ export function classifyTicket(ticketId, ticketText) {
     resumen: limitWords(ticketText, 30),
     motivo_clasificacion: priority.reason,
     datos_faltantes: missing,
-    accion_sugerida: actions[category],
+    accion_sugerida: ACTIONS_BY_CATEGORY[category],
     requiere_revision_humana: requiresReview
   };
 }
