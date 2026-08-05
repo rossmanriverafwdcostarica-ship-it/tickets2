@@ -1,6 +1,6 @@
 import { classifyTicket } from "./src/classifier.js";
 import { buildPrompt } from "./src/prompt.js";
-import { clearHistory, getHistory, saveHistory } from "./src/storage.js";
+import { clearHistory, exportHistory, getHistory, saveHistory } from "./src/storage.js";
 
 const form = document.getElementById("ticketForm");
 const output = document.getElementById("jsonOutput");
@@ -71,3 +71,5 @@ document.getElementById("clearHistoryButton").addEventListener("click", () => {
   renderHistory([]);
 });
 renderHistory();
+
+document.getElementById("exportHistoryButton").addEventListener("click", () => exportHistory());
