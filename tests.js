@@ -51,7 +51,13 @@ const cases = [
 export function runAutomatedTests() {
   return cases.map((testCase, index) => {
     const result = classifyTicket(`TEST-${index + 1}`, testCase.text);
-    const passed = VALID_CATEGORIES.includes(result.categoria)
+    const validSummary = result.resumen.split(/\s+/).filter(Boolean).length <= 30;
+    const validStructure = typeof result.ticket_id === "string"
+      && Array.isArray(result.datos_faltantes)
+      && typeof result.requiere_revision_humana === "boolean";
+    const passed = validSummary
+      && validStructure
+      && VALID_CATEGORIES.includes(result.categoria)
       && VALID_PRIORITIES.includes(result.prioridad)
       && result.categoria === testCase.expectedCategory
       && (!testCase.expectedPriority || result.prioridad === testCase.expectedPriority);
