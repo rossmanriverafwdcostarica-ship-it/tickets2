@@ -36,13 +36,18 @@
 
     <section class="card" aria-labelledby="result-title">
       <span class="step">02 · Resultado</span>
-      <h2 id="result-title">Clasificación generada</h2>
+      <div class="section-heading"><h2 id="result-title">Clasificación generada</h2><button id="copyJsonButton" class="button button--secondary" type="button" disabled>Copiar JSON</button></div>
       <div id="resultBadges" class="badges" hidden>
         <span id="categoryBadge" class="badge"></span>
         <span id="priorityBadge" class="badge"></span>
         <span id="reviewBadge" class="badge"></span>
       </div>
       <pre id="jsonOutput">Complete el formulario.</pre>
+    </section>
+
+    <section class="card card--wide" aria-labelledby="prompt-title">
+      <div class="section-heading"><div><span class="step">03 · Contexto</span><h2 id="prompt-title">Prompt reutilizable</h2></div><button id="copyPromptButton" class="button button--secondary" type="button" disabled>Copiar prompt</button></div>
+      <details><summary>Ver prompt completo</summary><pre id="promptOutput">Clasifique un ticket para visualizar el prompt.</pre></details>
     </section>
   </main>
   <script type="module" src="app.js"></script>
