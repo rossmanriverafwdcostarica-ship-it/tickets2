@@ -41,6 +41,12 @@ const cases = [
     expectedPriority: "media"
   },
   {
+    name: "Urgente no aumenta prioridad",
+    text: "URGENTE. La pantalla tarda 40 segundos, pero puedo seguir mediante descarga CSV.",
+    expectedCategory: "tecnico",
+    expectedPriority: "media"
+  },
+  {
     name: "Prioridad baja",
     text: "Consulta: ¿cómo puedo cambiar el idioma? No hay ningún error.",
     expectedCategory: "solicitud",
