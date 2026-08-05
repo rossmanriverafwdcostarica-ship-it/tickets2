@@ -31,6 +31,17 @@ export function detectPriority(text) {
     };
   }
 
+  const noWorkaround = includesAny(text, ["sin alternativa", "no hay alternativa", "no tenemos alternativa", "sin workaround"]);
+  const deadline = includesAny(text, ["cierra manana", "cierre manana", "menos de 24 horas", "vence hoy"]);
+  const billing = includesAny(text, CATEGORY_TERMS.facturacion);
+
+  if ((totalBlock && noWorkaround) || (billing && deadline)) {
+    return {
+      priority: "alta",
+      reason: "La evidencia describe un bloqueo sin alternativa o impacto financiero con plazo próximo."
+    };
+  }
+
   return { priority: "media", reason: "La información describe una afectación que requiere revisión." };
 }
 
