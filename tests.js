@@ -21,6 +21,30 @@ const cases = [
     name: "Detectar solicitud",
     text: "¿Cómo puedo cambiar el idioma del portal?",
     expectedCategory: "solicitud"
+  },
+  {
+    name: "Prioridad crítica",
+    text: "Producción no funciona para 43 agentes y no hay alternativa.",
+    expectedCategory: "tecnico",
+    expectedPriority: "critica"
+  },
+  {
+    name: "Prioridad alta",
+    text: "No puedo pagar la factura, vence hoy y no hay alternativa.",
+    expectedCategory: "facturacion",
+    expectedPriority: "alta"
+  },
+  {
+    name: "Prioridad media",
+    text: "La pantalla está lenta, pero puedo seguir mediante descarga CSV.",
+    expectedCategory: "tecnico",
+    expectedPriority: "media"
+  },
+  {
+    name: "Prioridad baja",
+    text: "Consulta: ¿cómo puedo cambiar el idioma? No hay ningún error.",
+    expectedCategory: "solicitud",
+    expectedPriority: "baja"
   }
 ];
 
@@ -29,7 +53,8 @@ export function runAutomatedTests() {
     const result = classifyTicket(`TEST-${index + 1}`, testCase.text);
     const passed = VALID_CATEGORIES.includes(result.categoria)
       && VALID_PRIORITIES.includes(result.prioridad)
-      && result.categoria === testCase.expectedCategory;
+      && result.categoria === testCase.expectedCategory
+      && (!testCase.expectedPriority || result.prioridad === testCase.expectedPriority);
     return { name: testCase.name, passed, result };
   });
 }
