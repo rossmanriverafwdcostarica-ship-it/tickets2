@@ -42,7 +42,27 @@ export function detectPriority(text) {
     };
   }
 
-  return { priority: "media", reason: "La información describe una afectación que requiere revisión." };
+  const workaround = includesAny(text, ["puedo seguir", "alternativa temporal", "mediante", "descarga csv", "workaround"]);
+  const question = includesAny(text, ["como puedo", "consulta", "no hay ningun error", "sin errores"]);
+
+  if (workaround || includesAny(text, ["lento", "lentitud", "tarda", "parcial"])) {
+    return {
+      priority: "media",
+      reason: "Existe afectación parcial o una alternativa temporal."
+    };
+  }
+
+  if (question) {
+    return {
+      priority: "baja",
+      reason: "Es una consulta o solicitud sin interrupción confirmada."
+    };
+  }
+
+  return {
+    priority: "media",
+    reason: "Existe una afectación, pero faltan datos para confirmar un impacto mayor."
+  };
 }
 
 export function classifyTicket(ticketId, ticketText) {
