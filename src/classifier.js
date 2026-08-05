@@ -2,9 +2,10 @@ import { ACTIONS_BY_CATEGORY, CATEGORY_TERMS } from "./constants.js";
 import { extractPeople, includesAny, limitWords, normalizeText } from "./utils.js";
 
 export function detectCategory(text) {
+  const explicitNoError = includesAny(text, ["no hay ningun error", "sin errores"]);
   if (includesAny(text, CATEGORY_TERMS.facturacion)) return "facturacion";
   if (includesAny(text, CATEGORY_TERMS.acceso)) return "acceso";
-  if (includesAny(text, CATEGORY_TERMS.solicitud)) return "solicitud";
+  if (includesAny(text, CATEGORY_TERMS.solicitud) && (explicitNoError || !includesAny(text, CATEGORY_TERMS.tecnico))) return "solicitud";
   if (includesAny(text, CATEGORY_TERMS.tecnico)) return "tecnico";
   return "otro";
 }
